@@ -6,12 +6,18 @@
   "scripts": {
     "dev": "node dev-server.js",
     "start": "npm run dev",
+    "web-server": "node web-server.js",
+    "production": "NODE_ENV=production node web-server.js",
     "serve": "python3 -m http.server 8000",
     "serve-php": "php -S localhost:8000",
     "mock": "node -e \"process.env.MOCK_API=true; require('./dev-server.js')\"",
     "build": "echo 'Static files ready for deployment'",
     "deploy": "echo 'Ready for deployment to web server'",
-    "test-api": "curl -X GET http://localhost:8080/api/health || echo 'WAS 서버가 실행되지 않았습니다.'"
+    "test-api": "curl -X GET http://localhost:8080/api/health || echo 'WAS 서버가 실행되지 않았습니다.'",
+    "install-global": "npm install -g pm2",
+    "pm2-start": "pm2 start web-server.js --name emotion-diary-web",
+    "pm2-stop": "pm2 stop emotion-diary-web",
+    "pm2-restart": "pm2 restart emotion-diary-web"
   },
   "keywords": [
     "emotion",
@@ -22,8 +28,18 @@
   ],
   "author": "",
   "license": "MIT",
-  "devDependencies": {},
-  "dependencies": {},
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "helmet": "^7.1.0",
+    "cors": "^2.8.5",
+    "compression": "^1.7.4",
+    "serve-static": "^1.15.0",
+    "http-proxy-middleware": "^2.0.6",
+    "dotenv": "^16.3.1"
+  },
   "engines": {
     "node": ">=14.0.0"
   },
