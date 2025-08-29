@@ -443,3 +443,158 @@ body {
   color: var(--primary);
   border-bottom: 2px solid var(--primary);
 }
+
+/* =============== 음성 녹음 스타일 =============== */
+
+/* 녹음 중일 때 마이크 버튼 효과 */
+.mic-btn.recording {
+  background: #ff4757 !important;
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(255, 71, 87, 0.5);
+  animation: pulse-recording 1.5s infinite;
+}
+
+@keyframes pulse-recording {
+  0%, 100% { 
+    transform: scale(1.1); 
+    box-shadow: 0 0 20px rgba(255, 71, 87, 0.5);
+  }
+  50% { 
+    transform: scale(1.2); 
+    box-shadow: 0 0 30px rgba(255, 71, 87, 0.8);
+  }
+}
+
+/* 듣는 중 표시 애니메이션 강화 */
+.listening {
+  display: none;
+  color: #ff4757;
+  font-weight: 600;
+  animation: fade-in-out 2s infinite;
+}
+
+@keyframes fade-in-out {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* 오디오 메시지 스타일 */
+.bubble.audio-message {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.audio-player {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 8px;
+}
+
+.audio-player audio {
+  width: 100%;
+  max-width: 300px;
+  height: 40px;
+  border-radius: 8px;
+  outline: none;
+}
+
+.audio-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.audio-info span {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.download-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.download-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+/* 시스템 메시지 스타일 */
+.bubble.system {
+  background: transparent;
+  border: none;
+  text-align: center;
+  margin: 8px 0;
+}
+
+.bubble.system .content {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  padding: 8px 16px;
+  display: inline-block;
+}
+
+/* 녹음 권한 요청 알림 */
+.mic-permission-notice {
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  color: #856404;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 10px 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* 음성 변환 텍스트 스타일 */
+.audio-transcript {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  border-left: 3px solid rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.audio-transcript strong {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+}
+
+/* 감정 분석 메시지 스타일 */
+.bubble.system:has-text("감정 분석") {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+  color: #333;
+}
+
+/* 반응형 오디오 플레이어 */
+@media (max-width: 480px) {
+  .audio-info {
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+  
+  .audio-info span,
+  .download-btn {
+    text-align: center;
+  }
+  
+  .audio-transcript {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+  }
+}

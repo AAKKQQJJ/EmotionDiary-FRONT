@@ -1,4 +1,4 @@
-/* =============== API 모듈 =============== */
+/* =============== 감정 챗봇 API 모듈 =============== */
 
 import { getConfig, getApiHeaders, mockConfig } from './config.js';
 import { mockApiService } from './mock-api.js';
@@ -7,6 +7,9 @@ import { mockApiService } from './mock-api.js';
 const config = getConfig();
 const BASE_URL = config.apiBaseUrl;
 const CREDENTIALS = "include"; // 세션 쿠키 사용
+
+// 전역 세션 관리
+let currentSessionId = null;
 
 /**
  * API 요청 헬퍼 함수
@@ -54,124 +57,227 @@ async function apiRequest(endpoint, options = {}) {
   }
 }
 
-/* =============== 다이어리 API =============== */
+/* =============== 헬스체크 API =============== */
 
 /**
- * 월별 다이어리 데이터 조회
- * @param {number} year - 년도
- * @param {number} month - 월
- * @param {AbortSignal} signal - 요청 취소 신호
- * @returns {Promise<Object>} 월별 데이터
+ * 서버 상태 확인
+ * @returns {Promise<Object>} 서버 상태 정보
  */
-export async function getMonthData(year, month, signal) {
-  return apiRequest(`/diary?year=${year}&month=${month}`, { signal });
+export async function checkHealth() {
+  return apiRequest('/health');
 }
 
-/**
- * 특정 날짜 다이어리 데이터 조회
- * @param {string} date - 날짜 (YYYY-MM-DD)
- * @param {AbortSignal} signal - 요청 취소 신호
- * @returns {Promise<Object|null>} 일별 데이터
- */
-export async function getDayData(date, signal) {
-  try {
-    return await apiRequest(`/diary/${date}`, { signal });
-  } catch (error) {
-    if (error.message.includes('404')) {
-      return null; // 데이터가 없는 경우
-    }
-    throw error;
-  }
-}
+/* =============== 세션 관리 API =============== */
 
 /**
- * 특정 날짜 다이어리 데이터 업데이트
- * @param {string} date - 날짜 (YYYY-MM-DD)
- * @param {Object} payload - 업데이트할 데이터
- * @returns {Promise<Object>} 업데이트된 데이터
+ * 새 채팅 세션 생성
+ * @param {string} userName - 사용자 이름 (선택사항)
+ * @returns {Promise<Object>} 세션 정보
  */
-export async function updateDayData(date, payload) {
-  return apiRequest(`/diary/${date}`, {
-    method: "PATCH",
+export async function createSession(userName = null) {
+  const payload = userName ? { user_name: userName } : {};
+  const response = await apiRequest('/session/create', {
+    method: 'POST',
     body: JSON.stringify(payload)
   });
+  
+  // 세션 ID 저장
+  if (response.session_id) {
+    currentSessionId = response.session_id;
+    console.log(`[API] 새 세션 생성됨: ${currentSessionId}`);
+  }
+  
+  return response;
+}
+
+/**
+ * 현재 세션 ID 반환
+ * @returns {string|null} 현재 세션 ID
+ */
+export function getCurrentSessionId() {
+  return currentSessionId;
+}
+
+/**
+ * 세션 ID 설정
+ * @param {string} sessionId - 설정할 세션 ID
+ */
+export function setCurrentSessionId(sessionId) {
+  currentSessionId = sessionId;
+  console.log(`[API] 세션 ID 설정됨: ${sessionId}`);
+}
+
+/**
+ * 세션 초기화
+ * @param {string} sessionId - 초기화할 세션 ID
+ * @returns {Promise<Object>} 초기화 결과
+ */
+export async function resetSession(sessionId = currentSessionId) {
+  return apiRequest('/session/reset', {
+    method: 'POST',
+    body: JSON.stringify({ session_id: sessionId })
+  });
+}
+
+/**
+ * 대화 히스토리 조회
+ * @param {string} sessionId - 세션 ID
+ * @returns {Promise<Object>} 대화 히스토리
+ */
+export async function getConversationHistory(sessionId = currentSessionId) {
+  return apiRequest(`/session/history?session_id=${encodeURIComponent(sessionId)}`);
 }
 
 /* =============== 채팅 API =============== */
 
 /**
- * 채팅 세션 생성
- * @param {string} date - 날짜 (YYYY-MM-DD)
- * @returns {Promise<Object>} 세션 정보
+ * 텍스트 채팅 메시지 전송
+ * @param {string} message - 메시지 텍스트
+ * @param {string} sessionId - 세션 ID (선택사항, 없으면 현재 세션 사용)
+ * @returns {Promise<Object>} 챗봇 응답
  */
-export async function createChatSession(date) {
-  return apiRequest("/chat/sessions", {
-    method: "POST",
-    body: JSON.stringify({ date })
+export async function sendTextMessage(message, sessionId = currentSessionId) {
+  if (!sessionId) {
+    throw new Error('세션이 설정되지 않았습니다. 먼저 세션을 생성해주세요.');
+  }
+
+  return apiRequest('/chat/text', {
+    method: 'POST',
+    body: JSON.stringify({
+      message: message,
+      session_id: sessionId
+    })
   });
 }
 
 /**
- * 채팅 메시지 전송
+ * 음성 채팅 메시지 전송
+ * @param {Blob} audioBlob - 음성 파일 (WAV, MP3, OGG, WEBM, M4A)
+ * @param {string} sessionId - 세션 ID (선택사항, 없으면 현재 세션 사용)
+ * @returns {Promise<Object>} 챗봇 응답 (텍스트 변환 포함)
+ */
+export async function sendVoiceMessage(audioBlob, sessionId = currentSessionId) {
+  if (!sessionId) {
+    throw new Error('세션이 설정되지 않았습니다. 먼저 세션을 생성해주세요.');
+  }
+
+  // FormData로 멀티파트 전송
+  const formData = new FormData();
+  formData.append('audio', audioBlob, 'voice-message.wav');
+  formData.append('session_id', sessionId);
+
+  return apiRequest('/chat/voice', {
+    method: 'POST',
+    body: formData,
+    headers: {} // FormData는 Content-Type을 자동 설정하므로 비워둠
+  });
+}
+
+/* =============== 다이어리 생성 API =============== */
+
+/**
+ * 일기 요약 생성
+ * @param {string} sessionId - 세션 ID (선택사항, 없으면 현재 세션 사용)
+ * @returns {Promise<Object>} 생성된 일기 요약 및 감정 분석
+ */
+export async function generateDiary(sessionId = currentSessionId) {
+  if (!sessionId) {
+    throw new Error('세션이 설정되지 않았습니다. 먼저 대화를 진행해주세요.');
+  }
+
+  return apiRequest('/diary/generate', {
+    method: 'POST',
+    body: JSON.stringify({
+      session_id: sessionId
+    })
+  });
+}
+
+/* =============== 감정 API =============== */
+
+/**
+ * 지원 감정 목록 조회
+ * @returns {Promise<Object>} 감정 목록
+ */
+export async function getEmotionList() {
+  return apiRequest('/emotions/list');
+}
+
+/* =============== 하위 호환성을 위한 래퍼 함수들 =============== */
+
+/**
+ * 채팅 세션 생성 (하위 호환성)
+ * @param {string} date - 날짜 (YYYY-MM-DD) - 현재 API에서는 사용되지 않음
+ * @returns {Promise<Object>} 세션 정보
+ */
+export async function createChatSession(date) {
+  console.log(`[API] createChatSession 호출됨 (날짜: ${date})`);
+  return createSession();
+}
+
+/**
+ * 채팅 메시지 전송 (하위 호환성)
  * @param {string} sessionId - 세션 ID
  * @param {string} text - 메시지 텍스트
  * @returns {Promise<Object>} 응답 메시지
  */
 export async function sendChatMessage(sessionId, text) {
-  return apiRequest("/chat/messages", {
-    method: "POST",
-    body: JSON.stringify({ sessionId, text })
-  });
+  console.log(`[API] sendChatMessage 호출됨 (세션: ${sessionId})`);
+  setCurrentSessionId(sessionId);
+  
+  const response = await sendTextMessage(text, sessionId);
+  
+  // 기존 형식으로 응답 변환
+  return {
+    reply: response.bot_response,
+    emotion: response.detected_emotion,
+    confidence: response.emotion_confidence,
+    turnNumber: response.turn_number
+  };
 }
 
 /**
- * 채팅 세션 완료 및 분석 결과 저장
+ * 채팅 세션 완료 및 분석 결과 저장 (하위 호환성)
  * @param {string} sessionId - 세션 ID
  * @param {string} date - 날짜 (YYYY-MM-DD)
  * @returns {Promise<Object>} 분석 결과
  */
 export async function finalizeChatSession(sessionId, date) {
-  return apiRequest(`/chat/sessions/${encodeURIComponent(sessionId)}/finalize`, {
-    method: "POST",
-    body: JSON.stringify({ date })
-  });
+  console.log(`[API] finalizeChatSession 호출됨 (세션: ${sessionId}, 날짜: ${date})`);
+  setCurrentSessionId(sessionId);
+  
+  const diaryResult = await generateDiary(sessionId);
+  
+  // 기존 형식으로 응답 변환
+  return {
+    date: date,
+    summary: diaryResult.diary.summary,
+    emotion: diaryResult.diary.dominant_emotion,
+    emotions: diaryResult.diary.emotion_analysis,
+    advice: diaryResult.diary.advice,
+    conversationCount: diaryResult.diary.conversation_count
+  };
 }
 
-/* =============== 인증 API =============== */
+/* =============== 유틸리티 함수들 =============== */
 
 /**
- * 로그인
- * @param {string} username - 사용자명 또는 이메일
- * @param {string} password - 비밀번호
- * @returns {Promise<Object>} 로그인 결과
+ * 다이어리 목록 조회 (하위 호환성)
+ * @returns {Promise<Array>} 다이어리 목록
  */
-export async function login(username, password) {
-  return apiRequest("/auth/login", {
-    method: "POST",
-    body: JSON.stringify({ username, password })
-  });
-}
-
-/**
- * 로그아웃
- * @returns {Promise<Object>} 로그아웃 결과
- */
-export async function logout() {
-  return apiRequest("/auth/logout", {
-    method: "POST"
-  });
-}
-
-/**
- * 회원가입
- * @param {Object} userData - 회원가입 데이터
- * @returns {Promise<Object>} 회원가입 결과
- */
-export async function signup(userData) {
-  return apiRequest("/auth/signup", {
-    method: "POST",
-    body: JSON.stringify(userData)
-  });
+export async function getDiaryList() {
+  // 현재 API에서는 세션 히스토리로 대체
+  if (!currentSessionId) {
+    return [];
+  }
+  
+  try {
+    const history = await getConversationHistory(currentSessionId);
+    return history.conversation_history || [];
+  } catch (error) {
+    console.warn('[API] 다이어리 목록 조회 실패:', error);
+    return [];
+  }
 }
 
 /* =============== 에러 처리 =============== */

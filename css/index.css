@@ -3,7 +3,7 @@
 /* =============== 히어로 섹션 =============== */
 .hero {
   position: relative;
-  height: 100svh;
+  height: 100vh;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -129,7 +129,7 @@
   margin-bottom: 12px;
 }
 
-.tab-btn {
+  .tab-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -181,7 +181,13 @@
 }
 
 .panel-title {
-  margin: 0.2rem 0 0.8rem;
+  margin: 0.2rem 0 1.5rem; /* h3과 h4 사이 간격 증가 */
+}
+
+/* h3 제목을 더 크게 만들 때 사용 */
+.panel-title--large {
+  font-size: 1.3em;
+  font-weight: 700;
 }
 
 .date {
@@ -190,7 +196,27 @@
 }
 
 .panel-sub {
-  margin: 0.8rem 0 0.4rem;
+  margin: 4rem 0 2rem; /* 위아래 간격 더 넓게 */
+  position: relative;
+}
+
+/* 짧은 실선 (::before 가상 요소 사용) */
+.panel-sub::before {
+  content: '';
+  position: absolute;
+  top: -2rem;
+  left: 50%;
+  transform: translateX(-50%); /* 중앙 정렬 */
+  width: 300px; /* 실선 길이 200px */
+  height: 1px;
+  background-color: #e0e0e0;
+  
+  /* 실선 커스터마이징 옵션들 */
+  /* width: 100px; - 더 짧게 */
+  /* width: 300px; - 더 길게 */
+  /* left: 0; transform: none; - 왼쪽 정렬로 되돌리기 */
+  /* background-color: #ccc; - 더 진한 색상 */
+  /* height: 2px; - 더 두꺼운 선 */
 }
 
 .summary {
@@ -246,11 +272,11 @@
 }
 
 @media (max-width: 480px) {
-  .hero__title {
+.hero__title {
     font-size: clamp(36px, 8vw, 80px);
   }
   
-  .hero__subtitle {
+.hero__subtitle {
     font-size: clamp(14px, 2vw, 18px);
   }
 }

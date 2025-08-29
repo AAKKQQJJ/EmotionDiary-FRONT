@@ -28,16 +28,15 @@
     <header class="site-header" role="banner">
       <div class="header__inner">
         <div class="logo" role="img" aria-label="감정일기 로고">
-          <h1>감정일기</h1>
+          <h1>HODO</h1>
         </div>
 
-        <nav class="gnb" role="navigation" aria-label="주요 메뉴">
-          <a href="calendar.html" aria-label="캘린더 페이지로 이동">캘린더</a>
-          <a href="chat.html" aria-label="채팅 페이지로 이동">채팅</a>
-        </nav>
-
-        <div class="actions">
-          <a class="btn btn--primary" href="login.html" aria-label="로그인 페이지로 이동">로그인</a>
+        <div class="nav-actions">
+          <nav class="gnb" role="navigation" aria-label="주요 메뉴">
+            <a href="index.html" class="nav-btn nav-btn--active" aria-label="홈 페이지로 이동">HOME</a>
+            <a href="chat.html" class="nav-btn" aria-label="채팅 페이지로 이동">CHAT</a>
+            <a href="calendar.html" class="nav-btn" aria-label="캘린더 페이지로 이동">CALENDAR</a>
+          </nav>
         </div>
       </div>
     </header>
@@ -133,13 +132,13 @@
                 <time class="date" datetime="2025-08-29">2025-08-29</time>
                 <div class="pill" style="--c: #ffa62b" role="img" aria-label="불안 감정">😟 불안</div>
               </header>
-              <h3 class="panel-title">오늘의 일기 요약</h3>
+              <h3 class="panel-title panel-title--large">오늘의 일기 요약</h3>
               <p class="summary">
                 과제가 겹치고 준비가 덜 되어 초조함을 느낌. 일을 쪼개지 못해
                 부담이 커졌음.
               </p>
 
-              <h4 class="panel-sub">투두리스트</h4>
+              <h4 class="panel-sub">TODO</h4>
               <ul class="todos" role="list" aria-label="오늘의 할 일 목록">
                 <li role="listitem">
                   <label>
@@ -172,20 +171,6 @@
             <a class="btn btn--primary" href="chat.html"
               >오늘의 일기 작성하기</a
             >
-            
-            <!-- 테스트 버튼들 추가 -->
-            <div class="test-buttons" style="margin-top: 20px; padding: 20px; border: 2px dashed #ccc; border-radius: 8px; background: #f9f9f9;">
-              <h4 style="margin: 0 0 15px 0; color: #666;">🔧 서버 연결 테스트</h4>
-              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button id="test-health" class="btn btn--secondary">Health Check</button>
-                <button id="test-diary" class="btn btn--secondary">일기 API 테스트</button>
-                <button id="test-chat" class="btn btn--secondary">채팅 API 테스트</button>
-                <button id="clear-logs" class="btn btn--secondary">로그 클리어</button>
-              </div>
-              <div id="test-logs" style="margin-top: 15px; padding: 10px; background: #000; color: #0f0; font-family: monospace; font-size: 12px; height: 200px; overflow-y: auto; border-radius: 4px;">
-                <div class="log-line">[TEST] 테스트 버튼을 클릭해보세요!</div>
-              </div>
-            </div>
           </div>
 
           <!-- 이달 패널 -->

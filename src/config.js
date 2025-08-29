@@ -5,11 +5,11 @@
  */
 const environments = {
   development: {
-    apiBaseUrl: 'http://10.10.5.6',  // ← 웹서버 Public IP (실제 IP로 변경하세요)
-    wsUrl: 'ws://52.79.123.45/ws',
+    apiBaseUrl: 'http://10.10.5.6:5000/api',  // ← 감정 챗봇 API 서버 (포트 5000)
+    wsUrl: 'ws://10.10.5.6:5000/ws',
     timeout: 10000,
     enableCors: true,
-    enableMocks: false // ← 실제 WAS 서버 사용하므로 false로 변경
+    enableMocks: false // ← 실제 API 서버 사용하므로 false로 변경
   },
   
   staging: {
