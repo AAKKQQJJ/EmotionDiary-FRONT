@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>감정일기 | login</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <script
+      src="https://kit.fontawesome.com/659b2e2e7f.js"
+      crossorigin="anonymous"
+    ></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/login.css" />
+    <!-- Javascript -->
+    <script src="src/script.js" defer></script>
+  </head>
+  <body>
+    <!-- 본문 -->
+    <main class="container auth-wrap">
+      <section class="card auth-card" role="form" aria-labelledby="login-title">
+        <h1 id="login-title" class="auth-title">로그인</h1>
+        <p class="auth-sub">아이디 또는 이메일로 로그인하세요.</p>
+
+        <form class="form" action="#" method="post" onsubmit="return false;">
+          <label class="field">
+            <span class="label">아이디 또는 이메일</span>
+            <input
+              type="text"
+              name="username"
+              placeholder="아이디 또는 이메일"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span class="label">비밀번호</span>
+            <input
+              type="password"
+              name="password"
+              placeholder="비밀번호 (8자 이상)"
+              minlength="8"
+              required
+            />
+          </label>
+
+          <button class="btn btn--primary btn--block" type="submit">
+            로그인
+          </button>
+
+          <!-- 비회원용 회원가입 버튼 (명확한 버튼 형태) -->
+          <button
+            class="btn btn--outline btn--block"
+            type="button"
+            onclick="location.href='signup.html'"
+          >
+            회원가입
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <small>© 2025 Emotion Diary</small>
+      </div>
+    </footer>
+  </body>
+</html>

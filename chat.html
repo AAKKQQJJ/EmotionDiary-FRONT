@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>감정일기 | 챗봇</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <script
+      src="https://kit.fontawesome.com/659b2e2e7f.js"
+      crossorigin="anonymous"
+    ></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/chat.css" />
+    <!-- Javascript -->
+    <script src="src/script.js" defer></script>
+  </head>
+  <body>
+    <!-- 고정 헤더 -->
+    <header class="site-header">
+      <div class="container header__inner">
+        <div class="logo">Emotion Diary</div>
+        <nav class="gnb">
+          <a href="index.html">HOME</a>
+          <a href="#" class="active">CHAT</a>
+          <a href="calendar.html">CALENDAR</a>
+        </nav>
+        <div class="actions"><!-- 헤더의 종료 버튼 제거 --></div>
+      </div>
+    </header>
+
+    <!-- 페이지 타이틀/상태 -->
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="page-hero__title">챗봇 대화</h1>
+        <p class="page-hero__desc">마이크 버튼을 누르면 말할 수 있어요.</p>
+      </div>
+    </section>
+
+    <!-- 본문: 메시지 영역 -->
+    <main class="container chat-wrap">
+      <section class="messages card">
+        <div class="day-sep">2025-08-29</div>
+
+        <div class="bubble bot">
+          <div class="avatar">🤖</div>
+          <div class="content">
+            <div class="name">감정일기</div>
+            <p>오늘 하루는 어땠나요? 가장 먼저 떠오르는 감정을 말해보세요.</p>
+          </div>
+        </div>
+
+        <div class="bubble me">
+          <div class="content">
+            <div class="name">나</div>
+            <p>조금 초조했어요. 과제가 너무 몰려서요.</p>
+          </div>
+        </div>
+
+        <div class="bubble bot">
+          <div class="avatar">🤖</div>
+          <div class="content">
+            <div class="name">감정일기</div>
+            <p>과제가 원인이군요. 어떤 과제부터 부담이 크다고 느꼈나요?</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 하단: 입력/마이크 + 종료 아이콘 -->
+    <div class="composer">
+      <div class="container composer__inner">
+        <!-- 듣는 중 토글(데모) -->
+        <input type="checkbox" id="rec" class="rec-toggle" />
+
+        <div class="status">
+          <!-- 마이크 버튼 -->
+          <label
+            for="rec"
+            class="mic-btn"
+            aria-label="마이크 시작/정지"
+            title="녹음 시작/정지"
+          >
+            <svg viewBox="0 0 24 24" class="ic" aria-hidden="true">
+              <path
+                d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3z"
+              ></path>
+              <path
+                d="M19 11a1 1 0 1 0-2 0 5 5 0 1 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V21H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-3.08A7 7 0 0 0 19 11z"
+              ></path>
+            </svg>
+          </label>
+
+          <!-- 듣는 중 표시 -->
+          <div class="listening">
+            듣는 중<span class="dot"></span><span class="dot"></span
+            ><span class="dot"></span>
+          </div>
+
+          <!-- 종료 아이콘 버튼 (아이콘만) -->
+          <!-- 결과 페이지가 있다면 href="result.html" 로 교체 -->
+          <a
+            href="#end"
+            class="end-btn"
+            aria-label="대화 종료"
+            title="대화 종료"
+          >
+            <svg viewBox="0 0 24 24" class="ic" aria-hidden="true">
+              <!-- 동그라미 안에 X -->
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9 9l6 6M15 9l-6 6" stroke-linecap="round"></path>
+            </svg>
+          </a>
+        </div>
+
+        <!-- 더보기 메뉴 -->
+        <details class="more">
+          <summary class="more-btn" aria-label="더보기">…</summary>
+          <div class="more-menu card">
+            <button class="chip">요즘 스트레스를 받는 일이 있어</button>
+            <button class="chip">오늘 기분 좋았던 순간</button>
+            <button class="chip">내일은 이렇게 해볼래</button>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- 데모용: 종료 타겟 섹션 (필요 없으면 삭제 후 링크를 result.html로 바꾸세요) -->
+    <section id="end" class="end-modal">
+      <div class="end-card card">
+        <h3>대화를 종료할까요?</h3>
+        <p class="muted">
+          분석 화면으로 이동해 요약/감정/투두를 확인할 수 있어요.
+        </p>
+        <div class="end-actions">
+          <a href="#" class="btn btn--ghost">취소</a>
+          <a href="analysis.html" class="btn btn--primary">분석으로 이동</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <small>© 2025 Emotion Diary</small>
+      </div>
+    </footer>
+  </body>
+</html>

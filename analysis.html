@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>감정일기 | 분석</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <script
+      src="https://kit.fontawesome.com/659b2e2e7f.js"
+      crossorigin="anonymous"
+    ></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/analysis.css" />
+    <!-- Javascript -->
+    <script src="src/script.js" defer></script>
+  </head>
+  <body>
+    <!-- 고정 헤더 -->
+    <header class="site-header">
+      <div class="container header__inner">
+        <div class="logo">Emotion Diary</div>
+        <nav class="gnb">
+          <a href="index.html">HOME</a>
+          <a href="chat.html">CHAT</a>
+          <a href="#" class="active">ANALYSIS</a>
+          <a href="calendar.html">CALENDAR</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 분석 결과 (기본: 숨김, #result 타겟 시 표시) -->
+    <section id="result" class="result">
+      <section class="page-hero">
+        <div class="container">
+          <h1 class="page-hero__title">분석 결과</h1>
+          <p class="page-hero__desc">
+            오늘의 요약, 감정 색, 원인 및 조언, 투두리스트를 확인하세요.
+          </p>
+        </div>
+      </section>
+
+      <main class="container result-wrap">
+        <!-- 좌: 메인 -->
+        <section class="col-main">
+          <!-- 요약 카드 -->
+          <article class="card">
+            <header class="card__head">
+              <div class="date">2025-08-29</div>
+              <div class="pill" style="--c: var(--emo-anxious)">😟 불안</div>
+            </header>
+            <h3 class="card__title">일기 요약</h3>
+            <p class="summary">
+              과제가 겹치고 준비가 덜 되어 초조함을 크게 느낌. 할 일을 쪼개지
+              못해 부담감이 커졌음.
+            </p>
+          </article>
+          <article class="card">
+            <section class="advice-box">
+              <!-- 버튼 -->
+              <div class="toggle-buttons">
+                <button class="tab-button active" data-target="cause">
+                  원인
+                </button>
+                <button class="tab-button" data-target="advice">조언</button>
+              </div>
+            </section>
+          </article>
+
+          <!-- 투두리스트 카드 -->
+          <article class="card">
+            <h3 class="card__title">투두리스트</h3>
+            <ul class="todos">
+              <li>
+                <label
+                  ><input type="checkbox" /> 과제 요구사항 정리
+                  <span class="due">오늘</span></label
+                >
+              </li>
+              <li>
+                <label
+                  ><input type="checkbox" /> 자료 조사
+                  <span class="due">내일</span></label
+                >
+              </li>
+              <li>
+                <label
+                  ><input type="checkbox" /> 초안 작성
+                  <span class="due">모레</span></label
+                >
+              </li>
+              <li>
+                <label
+                  ><input type="checkbox" /> 제출 체크리스트
+                  <span class="due">D+3</span></label
+                >
+              </li>
+            </ul>
+
+            <div class="actions-row">
+              <a href="#" class="btn btn--ghost">저장</a>
+            </div>
+          </article>
+        </section>
+
+        <!-- 우: 사이드 -->
+        <aside class="col-side">
+          <!-- 감정 색 카드 -->
+          <article class="card emotion-card">
+            <h3 class="card__title">감정</h3>
+            <div class="swatch" style="--swatch: var(--emo-anxious)">
+              <div class="swatch__emoji">😟</div>
+            </div>
+            <div class="emotion-name">불안</div>
+            <div class="hint">오늘의 대표 감정을 색으로 표현했어요.</div>
+            <div class="negbar-wrap">
+              <div
+                class="neg-bar"
+                style="
+                  --neg: 28; /* 부정적 감정(%) — 예: 28 */
+                  --neg-color: var(
+                    --primary
+                  ); /* 채우는 색 (없으면 기본 와인색) */
+                "
+                role="img"
+                aria-label="부정적 감정 28%"
+              ></div>
+              <div class="neg-info">
+                <span class="neg-label">부정적 감정</span>
+                <span class="neg-pct">28%</span>
+              </div>
+            </div>
+            <ul class="legend">
+              <li>
+                <span class="dot" style="--c: var(--emo-happy)"></span>행복
+              </li>
+              <li>
+                <span class="dot" style="--c: var(--emo-calm)"></span>안정
+              </li>
+              <li>
+                <span class="dot" style="--c: var(--emo-anger)"></span>분노
+              </li>
+              <li><span class="dot" style="--c: var(--emo-sad)"></span>슬픔</li>
+              <li>
+                <span class="dot" style="--c: var(--emo-anxious)"></span>불안
+              </li>
+              <li>
+                <span class="dot" style="--c: var(--emo-tired)"></span>피곤
+              </li>
+              <li>
+                <span class="dot" style="--c: var(--emo-neutral)"></span>중립
+              </li>
+            </ul>
+          </article>
+
+          <!-- 빠른 이동 -->
+          <article class="card quick">
+            <h3 class="card__title">빠른 이동</h3>
+            <div class="quick-links">
+              <a href="chat.html" class="btn btn--ghost">다시 대화하기</a>
+              <a href="calendar.html" class="btn btn--primary">캘린더 보기</a>
+            </div>
+          </article>
+        </aside>
+      </main>
+    </section>
+
+    <!-- 분석 로딩 (기본 표시 / #result 타겟되면 숨김) -->
+    <section id="loading" class="loading">
+      <div class="loading__inner">
+        <div class="spinner"></div>
+        <h2>감정 분석 중…</h2>
+        <p class="muted">텍스트 정리 및 감정·원인 추론을 수행하고 있어요.</p>
+
+        <!-- 데모용: 결과 보기 (완료 시 JS에서 location.hash='#result') -->
+        <a href="#result" class="btn btn--primary">결과 보기</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <small>© 2025 Emotion Diary</small>
+      </div>
+    </footer>
+  </body>
+</html>

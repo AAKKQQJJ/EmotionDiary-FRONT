@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>감정일기 | 캘린더</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <script
+      src="https://kit.fontawesome.com/659b2e2e7f.js"
+      crossorigin="anonymous"
+    ></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/calendar.css" />
+    <!-- Javascript -->
+    <script src="src/script.js" defer></script>
+  </head>
+  <body>
+    <!-- 고정 헤더 -->
+    <header class="site-header">
+      <div class="container header__inner">
+        <div class="logo">Emotion Diary</div>
+        <nav class="gnb">
+          <a href="index.html">HOME</a>
+          <a href="chat.html">CHAT</a>
+          <a href="calendar.html" class="active">CALENDAR</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 페이지 타이틀 -->
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="page-hero__title">캘린더</h1>
+        <p class="page-hero__desc">
+          날짜별 감정 색과 일기 요약, 투두리스트를 확인해보세요.
+        </p>
+      </div>
+    </section>
+
+    <!-- 본문 -->
+    <main class="container calendar-wrap">
+      <!-- 좌측: 월간 캘린더 -->
+      <section class="calendar card">
+        <header class="calendar__header">
+          <div class="month-nav">
+            <a class="nav-btn" href="#" aria-label="이전 달">‹</a>
+            <h2 class="month-label">2025년 8월</h2>
+            <a class="nav-btn" href="#" aria-label="다음 달">›</a>
+          </div>
+
+          <ul class="legend">
+            <li><span class="dot" style="--c: #ffd166"></span>행복</li>
+            <li><span class="dot" style="--c: #81d3b8"></span>안정</li>
+            <li><span class="dot" style="--c: #ef476f"></span>분노</li>
+            <li><span class="dot" style="--c: #5da9e9"></span>슬픔</li>
+            <li><span class="dot" style="--c: #ffa62b"></span>불안</li>
+            <li><span class="dot" style="--c: #b08bbb"></span>피곤</li>
+            <li><span class="dot" style="--c: #c7cedb"></span>중립</li>
+          </ul>
+        </header>
+
+        <div class="cal-grid">
+          <!-- 요일 헤더 -->
+          <div class="wday">일</div>
+          <div class="wday">월</div>
+          <div class="wday">화</div>
+          <div class="wday">수</div>
+          <div class="wday">목</div>
+          <div class="wday">금</div>
+          <div class="wday">토</div>
+
+          <!-- 앞쪽 공백(해당달 1일이 시작되는 요일만큼) -->
+          <div class="blank"></div>
+          <div class="blank"></div>
+          <div class="blank"></div>
+          <!-- 날짜들: 예시로 일부 날짜에 감정점/링크 부여 -->
+          <a href="#d-2025-08-01" class="day emo-happy">
+            <span class="num">1</span>
+            <span class="emo-dot"></span>
+          </a>
+          <a href="#d-2025-08-02" class="day emo-anger">
+            <span class="num">2</span>
+            <span class="emo-dot"></span>
+          </a>
+          <a href="#d-2025-08-03" class="day emo-calm">
+            <span class="num">3</span>
+            <span class="emo-dot"></span>
+          </a>
+          <a href="#d-2025-08-04" class="day">
+            <span class="num">4</span>
+          </a>
+          <a href="#d-2025-08-05" class="day emo-anxious">
+            <span class="num">5</span>
+            <span class="emo-dot"></span>
+          </a>
+          <a href="#d-2025-08-06" class="day">
+            <span class="num">6</span>
+          </a>
+          <a href="#d-2025-08-07" class="day emo-tired">
+            <span class="num">7</span>
+            <span class="emo-dot"></span>
+          </a>
+
+          <a href="#d-2025-08-08" class="day emo-neutral">
+            <span class="num">8</span><span class="emo-dot"></span>
+          </a>
+          <a href="#d-2025-08-09" class="day">
+            <span class="num">9</span>
+          </a>
+          <a href="#d-2025-08-10" class="day emo-sad">
+            <span class="num">10</span><span class="emo-dot"></span>
+          </a>
+          <a href="#d-2025-08-11" class="day">
+            <span class="num">11</span>
+          </a>
+          <a href="#d-2025-08-12" class="day">
+            <span class="num">12</span>
+          </a>
+          <a href="#d-2025-08-13" class="day emo-happy">
+            <span class="num">13</span><span class="emo-dot"></span>
+          </a>
+          <a href="#d-2025-08-14" class="day emo-calm">
+            <span class="num">14</span><span class="emo-dot"></span>
+          </a>
+
+          <!-- 나머지 날짜는 필요 수만큼 복제/수정해서 사용 -->
+          <a href="#d-2025-08-15" class="day">
+            <span class="num">15</span>
+          </a>
+          <a href="#d-2025-08-16" class="day">
+            <span class="num">16</span>
+          </a>
+          <a href="#d-2025-08-17" class="day">
+            <span class="num">17</span>
+          </a>
+          <a href="#d-2025-08-18" class="day">
+            <span class="num">18</span>
+          </a>
+          <a href="#d-2025-08-19" class="day emo-anger">
+            <span class="num">19</span><span class="emo-dot"></span>
+          </a>
+          <a href="#d-2025-08-20" class="day">
+            <span class="num">20</span>
+          </a>
+          <a href="#d-2025-08-21" class="day">
+            <span class="num">21</span>
+          </a>
+
+          <a href="#d-2025-08-22" class="day emo-sad">
+            <span class="num">22</span><span class="emo-dot"></span>
+          </a>
+          <a href="#d-2025-08-23" class="day">
+            <span class="num">23</span>
+          </a>
+          <a href="#d-2025-08-24" class="day">
+            <span class="num">24</span>
+          </a>
+          <a href="#d-2025-08-25" class="day emo-anxious">
+            <span class="num">25</span><span class="emo-dot"></span>
+          </a>
+          <a href="#d-2025-08-26" class="day">
+            <span class="num">26</span>
+          </a>
+          <a href="#d-2025-08-27" class="day emo-happy">
+            <span class="num">27</span><span class="emo-dot"></span>
+          </a>
+          <a href="#d-2025-08-28" class="day">
+            <span class="num">28</span>
+          </a>
+
+          <a href="#d-2025-08-29" class="day emo-neutral">
+            <span class="num">29</span><span class="emo-dot"></span>
+          </a>
+          <a href="#d-2025-08-30" class="day">
+            <span class="num">30</span>
+          </a>
+          <a href="#d-2025-08-31" class="day emo-calm">
+            <span class="num">31</span><span class="emo-dot"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 우측: 상세 패널 -->
+      <aside class="detail card">
+        <h3 class="detail__title">상세 보기</h3>
+
+        <!-- 날짜별 상세: 해시(#d-YYYY-MM-DD)로 보이기/숨기기 -->
+        <article id="d-2025-08-01" class="day-detail">
+          <header class="day-detail__head">
+            <div class="date">2025-08-01</div>
+            <div class="pill" style="--c: #ffd166">🙂 행복</div>
+          </header>
+          <p class="summary">
+            친구와 카페에서 오랜만에 수다. 하루가 가볍게 느껴졌다.
+          </p>
+          <h4>투두리스트</h4>
+          <ul class="todos">
+            <li>
+              <label><input type="checkbox" /> 일기 마무리 단락 정리</label>
+            </li>
+            <li>
+              <label><input type="checkbox" /> 산책 20분</label>
+            </li>
+            <li>
+              <label><input type="checkbox" /> 감사 3가지 적기</label>
+            </li>
+          </ul>
+        </article>
+
+        <article id="d-2025-08-02" class="day-detail">
+          <header class="day-detail__head">
+            <div class="date">2025-08-02</div>
+            <div class="pill" style="--c: #ef476f">😡 분노</div>
+          </header>
+          <p class="summary">과제 일정이 겹쳐 스트레스를 크게 느낌.</p>
+          <h4>투두리스트</h4>
+          <ul class="todos">
+            <li>
+              <label><input type="checkbox" /> 과제 요구사항 정리</label>
+            </li>
+            <li>
+              <label><input type="checkbox" /> 자료조사</label>
+            </li>
+            <li>
+              <label><input type="checkbox" /> 초안 작성</label>
+            </li>
+            <li>
+              <label><input type="checkbox" /> 제출 체크리스트</label>
+            </li>
+          </ul>
+          <div class="advice">조언: 일을 작게 쪼개 일정에 배치해보자.</div>
+        </article>
+
+        <article id="d-2025-08-03" class="day-detail">
+          <header class="day-detail__head">
+            <div class="date">2025-08-03</div>
+            <div class="pill" style="--c: #81d3b8">🟢 안정</div>
+          </header>
+          <p class="summary">집에서 정리·루틴을 지켜 안정감을 되찾음.</p>
+          <h4>투두리스트</h4>
+          <ul class="todos">
+            <li>
+              <label><input type="checkbox" /> 방 10분 정리</label>
+            </li>
+            <li>
+              <label><input type="checkbox" /> 물 6잔 마시기</label>
+            </li>
+            <li>
+              <label><input type="checkbox" /> 수면시간 고정</label>
+            </li>
+          </ul>
+        </article>
+
+        <article id="d-2025-08-05" class="day-detail">
+          <header class="day-detail__head">
+            <div class="date">2025-08-05</div>
+            <div class="pill" style="--c: #ffa62b">😟 불안</div>
+          </header>
+          <p class="summary">발표 준비가 덜 되어 초조함.</p>
+          <h4>투두리스트</h4>
+          <ul class="todos">
+            <li>
+              <label><input type="checkbox" /> 슬라이드 목차 확정</label>
+            </li>
+            <li>
+              <label><input type="checkbox" /> 5분 스피치 리허설</label>
+            </li>
+            <li>
+              <label><input type="checkbox" /> 피드백 반영</label>
+            </li>
+          </ul>
+          <div class="advice">
+            조언: 예상 질문 3개만 적고 답변을 메모로 준비.
+          </div>
+        </article>
+
+        <article id="d-2025-08-07" class="day-detail">
+          <header class="day-detail__head">
+            <div class="date">2025-08-07</div>
+            <div class="pill" style="--c: #b08bbb">🥱 피곤</div>
+          </header>
+          <p class="summary">수면 부족으로 에너지가 떨어짐.</p>
+          <h4>투두리스트</h4>
+          <ul class="todos">
+            <li>
+              <label><input type="checkbox" /> 낮 카페인 2시 이후 금지</label>
+            </li>
+            <li>
+              <label><input type="checkbox" /> 23시 이전 취침</label>
+            </li>
+          </ul>
+        </article>
+
+        <article id="d-2025-08-10" class="day-detail">
+          <header class="day-detail__head">
+            <div class="date">2025-08-10</div>
+            <div class="pill" style="--c: #5da9e9">😢 슬픔</div>
+          </header>
+          <p class="summary">약속 취소로 서운함.</p>
+          <h4>투두리스트</h4>
+          <ul class="todos">
+            <li>
+              <label><input type="checkbox" /> 산책·심호흡 10분</label>
+            </li>
+            <li>
+              <label><input type="checkbox" /> 위로가 되는 음악 듣기</label>
+            </li>
+          </ul>
+          <div class="advice">공감: 오늘은 스스로에게 조금 더 친절하자.</div>
+        </article>
+
+        <!-- 기본 메시지: 아무 날짜도 선택 안 했을 때만 보임 -->
+        <div class="day-empty">이 날에는 따로 남겨진 감정 기록이 없어요.</div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <small>© 2025 Emotion Diary</small>
+      </div>
+    </footer>
+  </body>
+</html>

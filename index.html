@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How do you feel</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <script
+      src="https://kit.fontawesome.com/659b2e2e7f.js"
+      crossorigin="anonymous"
+    ></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/index.css" />
+    <!-- Javascript -->
+    <script src="src/script.js" defer></script>
+  </head>
+  <body>
+    <!-- 헤더 -->
+    <header class="site-header">
+      <div class="logo">LOGO</div>
+
+      <div class="actions">
+        <a class="btn btn--primary" href="calendar.html">CALENDAR</a>
+        <a class="btn btn--primary" href="login.html">Login</a>
+      </div>
+    </header>
+
+    <!-- 히어로 -->
+    <section class="hero" id="home">
+      <div
+        class="hero__bg"
+        style="
+          --hero: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/2010_New_York_City_Central_Park_aerial.jpg/2560px-2010_New_York_City_Central_Park_aerial.jpg');
+        "
+      ></div>
+
+      <div class="hero__content container">
+        <h1 class="hero__title">How<br />Do you <span>Feel</span></h1>
+        <p class="hero__subtitle">당신의 기분은</p>
+      </div>
+
+      <!-- 아래로 스크롤 유도 + 둥근 노치 느낌 -->
+
+      <!-- 하단 물결 + 노치 베이스 + 버튼 (한 세트) -->
+      <div class="hero__seam">
+        <svg
+          class="seam"
+          viewBox="0 0 1440 190"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <!-- fill은 CSS에서 var(--bg)로 지정 -->
+          <path
+            d="
+        M0,96
+        C 240,136 480,36 620,92
+        Q 720,24 820,92
+        C 1000,168 1220,50 1440,96
+        L1440,190 L0,190 Z
+      "
+          />
+          <!-- 위 path의 가운데 Q 구간이 '반원 노치' 역할 (물결과 한 몸) -->
+        </svg>
+
+        <!-- 중앙 스크롤 버튼 (노치 중앙에 배치) -->
+        <a href="#menu" class="hero__scroll" aria-label="아래로 이동">
+          <svg viewBox="0 0 24 24" class="chev" aria-hidden="true">
+            <path
+              d="M6 9l6 6 6-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 섹션: 버튼/콘텐츠 -->
+    <section class="section container" id="menu">
+      <div class="tabs tabs--inline">
+        <!-- 라디오(숨김) -->
+        <input type="radio" id="tab-today" name="tab" checked />
+        <input type="radio" id="tab-month" name="tab" />
+
+        <!-- 가로 버튼 (노치 바로 아래에 위치) -->
+        <div class="tab-controls">
+          <label class="tab-btn" for="tab-today">오늘</label>
+          <label class="tab-btn" for="tab-month">이달의 감정</label>
+        </div>
+
+        <!-- 패널들 -->
+        <div class="tab-panels">
+          <!-- 오늘 패널 -->
+          <div class="panel today-panel">
+            <article class="card">
+              <header class="panel-head">
+                <div class="date">2025-08-29</div>
+                <div class="pill" style="--c: #ffa62b">😟 불안</div>
+              </header>
+              <h3 class="panel-title">오늘의 일기 요약</h3>
+              <p class="summary">
+                과제가 겹치고 준비가 덜 되어 초조함을 느낌. 일을 쪼개지 못해
+                부담이 커졌음.
+              </p>
+
+              <h4 class="panel-sub">투두리스트</h4>
+              <ul class="todos">
+                <li>
+                  <label
+                    ><input type="checkbox" /> 과제 요구사항 정리
+                    <span class="due">오늘</span></label
+                  >
+                </li>
+                <li>
+                  <label
+                    ><input type="checkbox" /> 자료 조사
+                    <span class="due">내일</span></label
+                  >
+                </li>
+                <li>
+                  <label
+                    ><input type="checkbox" /> 초안 작성
+                    <span class="due">모레</span></label
+                  >
+                </li>
+                <li>
+                  <label
+                    ><input type="checkbox" /> 제출 체크리스트
+                    <span class="due">D+3</span></label
+                  >
+                </li>
+              </ul>
+            </article>
+
+            <a class="btn btn--primary" href="chat.html"
+              >오늘의 일기 작성하기</a
+            >
+          </div>
+
+          <!-- 이달 패널 -->
+          <div class="panel month-panel">
+            <article class="card">
+              <h3 class="panel-title">이달의 감정</h3>
+
+              <!-- 감정 bar : 비율은 아래 style의 숫자(%)만 바꾸면 됨 -->
+              <div
+                class="emo-bar"
+                style="--h: 40; --c: 25; --a: 15; --s: 10; --x: 5; --n: 5"
+              ></div>
+
+              <ul class="legend">
+                <li>
+                  <span class="dot" style="--c: var(--emo-happy)"></span>행복
+                  40%
+                </li>
+                <li>
+                  <span class="dot" style="--c: var(--emo-calm)"></span>안정 25%
+                </li>
+                <li>
+                  <span class="dot" style="--c: var(--emo-anger)"></span>분노
+                  15%
+                </li>
+                <li>
+                  <span class="dot" style="--c: var(--emo-sad)"></span>슬픔 10%
+                </li>
+                <li>
+                  <span class="dot" style="--c: var(--emo-anxious)"></span>불안
+                  5%
+                </li>
+                <li>
+                  <span class="dot" style="--c: var(--emo-neutral)"></span>중립
+                  5%
+                </li>
+              </ul>
+
+              <p class="ai-summary">
+                이번 달은 <strong>‘행복’과 ‘안정’</strong>이 주로 나타났고,
+                일시적으로 업무 스트레스로 <strong>분노/불안</strong>이
+                관측되었어요. 좋은 흐름을 유지하려면
+                <strong>작업을 작은 단위로 쪼개고</strong> 주 2회 가벼운 활동을
+                꾸준히 해봐요.
+              </p>
+            </article>
+          </div>
+        </div>
+        <!-- /tab-panels -->
+      </div>
+      <!-- /tabs -->
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <small>© 2025 How do you feel</small>
+      </div>
+    </footer>
+  </body>
+</html>
