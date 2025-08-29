@@ -172,6 +172,20 @@
             <a class="btn btn--primary" href="chat.html"
               >오늘의 일기 작성하기</a
             >
+            
+            <!-- 테스트 버튼들 추가 -->
+            <div class="test-buttons" style="margin-top: 20px; padding: 20px; border: 2px dashed #ccc; border-radius: 8px; background: #f9f9f9;">
+              <h4 style="margin: 0 0 15px 0; color: #666;">🔧 서버 연결 테스트</h4>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button id="test-health" class="btn btn--secondary">Health Check</button>
+                <button id="test-diary" class="btn btn--secondary">일기 API 테스트</button>
+                <button id="test-chat" class="btn btn--secondary">채팅 API 테스트</button>
+                <button id="clear-logs" class="btn btn--secondary">로그 클리어</button>
+              </div>
+              <div id="test-logs" style="margin-top: 15px; padding: 10px; background: #000; color: #0f0; font-family: monospace; font-size: 12px; height: 200px; overflow-y: auto; border-radius: 4px;">
+                <div class="log-line">[TEST] 테스트 버튼을 클릭해보세요!</div>
+              </div>
+            </div>
           </div>
 
           <!-- 이달 패널 -->

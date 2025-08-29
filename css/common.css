@@ -99,6 +99,18 @@ body {
   background: color-mix(in oklab, var(--primary) 6%, #fff);
 }
 
+.btn--secondary {
+  background: #6c757d;
+  color: white;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+}
+
+.btn--secondary:hover {
+  background: #5a6268;
+  transform: translateY(-1px);
+}
+
 .btn--ghost {
   background: #fff;
   color: #333;
