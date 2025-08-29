@@ -1,0 +1,43 @@
+{
+  "name": "emotion-diary-frontend",
+  "version": "1.0.0",
+  "description": "감정일기 프론트엔드 애플리케이션",
+  "main": "index.html",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "start": "npm run dev",
+    "serve": "python3 -m http.server 8000",
+    "serve-php": "php -S localhost:8000",
+    "mock": "node -e \"process.env.MOCK_API=true; require('./dev-server.js')\"",
+    "build": "echo 'Static files ready for deployment'",
+    "deploy": "echo 'Ready for deployment to web server'",
+    "test-api": "curl -X GET http://localhost:8080/api/health || echo 'WAS 서버가 실행되지 않았습니다.'"
+  },
+  "keywords": [
+    "emotion",
+    "diary",
+    "frontend",
+    "javascript",
+    "spa"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "last 2 versions",
+    "not dead",
+    "not < 2%"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "."
+  },
+  "config": {
+    "port": 3000,
+    "apiPort": 8080
+  }
+}

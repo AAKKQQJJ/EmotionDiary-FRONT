@@ -1,0 +1,256 @@
+/* =============== Index Page Specific Styles =============== */
+
+/* =============== 히어로 섹션 =============== */
+.hero {
+  position: relative;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--hero);
+  background-size: cover;
+  background-position: center;
+  filter: saturate(105%) contrast(105%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.28),
+    rgba(0, 0, 0, 0.38)
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.hero__title {
+  margin: 0;
+  line-height: 0.95;
+  letter-spacing: -0.5px;
+  font-weight: 900;
+  color: #f5e34c;
+  font-size: clamp(48px, 9vw, 128px);
+}
+
+.hero__title span {
+  display: inline-block;
+  transform: translateY(6px);
+}
+
+.hero__subtitle {
+  margin-top: 10px;
+  font-size: clamp(16px, 2.4vw, 22px);
+  color: #fffde1;
+}
+
+/* =============== 히어로 하단 물결 + 스크롤 버튼 =============== */
+.hero__seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 180px;
+  z-index: 2;
+}
+
+.hero__seam .seam {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 -8px 12px rgba(0, 0, 0, 0.08));
+}
+
+.hero__seam .seam path {
+  fill: var(--bg);
+}
+
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 62px;
+  transform: translateX(-50%);
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  box-shadow: 0 18px 34px rgba(143, 34, 32, 0.38),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.18);
+  z-index: 3;
+  transition: transform 0.2s ease;
+}
+
+.hero__scroll .chev {
+  width: 36px;
+  height: 36px;
+}
+
+.hero__scroll:hover {
+  transform: translateX(-50%) translateY(-2px);
+}
+
+/* =============== 섹션 공통 =============== */
+.section {
+  padding: 96px 0 120px;
+}
+
+/* =============== 탭 시스템 =============== */
+.tabs--inline {
+  display: block;
+  text-align: center;
+  margin-top: -38px;
+}
+
+.tabs--inline input[type="radio"] {
+  display: none;
+}
+
+.tab-controls {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 28px;
+  border: 1px solid #e5e7eb;
+  background: #eef1f5;
+  color: #333;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+  transition: all 0.18s ease;
+}
+
+.tabs--inline #tab-today:checked ~ .tab-controls label[for="tab-today"],
+.tabs--inline #tab-month:checked ~ .tab-controls label[for="tab-month"] {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.tab-panels {
+  width: 100%;
+  max-width: 1200px;
+  margin: 6px auto 0;
+}
+
+.panel {
+  display: none;
+}
+
+.tabs--inline #tab-today:checked ~ .tab-panels .today-panel {
+  display: block;
+}
+
+.tabs--inline #tab-month:checked ~ .tab-panels .month-panel {
+  display: block;
+}
+
+/* =============== 패널 내부 스타일 =============== */
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.panel-title {
+  margin: 0.2rem 0 0.8rem;
+}
+
+.date {
+  font-weight: 800;
+  color: #444;
+}
+
+.panel-sub {
+  margin: 0.8rem 0 0.4rem;
+}
+
+.summary {
+  color: #333;
+}
+
+/* =============== 이달의 감정 바 =============== */
+.emo-bar {
+  --h: 0;
+  --c: 0;
+  --a: 0;
+  --s: 0;
+  --x: 0;
+  --n: 0;
+  height: 24px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  margin: 6px 0 10px;
+  background: linear-gradient(
+    to right,
+    var(--emo-happy) 0 calc(var(--h) * 1%),
+    var(--emo-calm) calc(var(--h) * 1%) calc((var(--h) + var(--c)) * 1%),
+    var(--emo-anger) calc((var(--h) + var(--c)) * 1%)
+      calc((var(--h) + var(--c) + var(--a)) * 1%),
+    var(--emo-sad) calc((var(--h) + var(--c) + var(--a)) * 1%)
+      calc((var(--h) + var(--c) + var(--a) + var(--s)) * 1%),
+    var(--emo-anxious) calc((var(--h) + var(--c) + var(--a) + var(--s)) * 1%)
+      calc((var(--h) + var(--c) + var(--a) + var(--s) + var(--x)) * 1%),
+    var(--emo-neutral)
+      calc((var(--h) + var(--c) + var(--a) + var(--s) + var(--x)) * 1%) 100%
+  );
+  box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.ai-summary {
+  color: #333;
+  margin-top: 6px;
+}
+
+/* =============== 반응형 =============== */
+@media (max-width: 680px) {
+  .tab-btn {
+    min-width: auto;
+    padding: 0 14px;
+    height: 44px;
+  }
+  
+  .hero__scroll {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__title {
+    font-size: clamp(36px, 8vw, 80px);
+  }
+  
+  .hero__subtitle {
+    font-size: clamp(14px, 2vw, 18px);
+  }
+}

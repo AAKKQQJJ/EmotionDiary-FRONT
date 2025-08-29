@@ -17,34 +17,49 @@
       crossorigin="anonymous"
     ></script>
     <!-- CSS -->
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/header.css" />
     <link rel="stylesheet" href="css/index.css" />
     <!-- Javascript -->
-    <script src="src/script.js" defer></script>
+    <script type="module" src="src/main.js" defer></script>
   </head>
   <body>
     <!-- 헤더 -->
-    <header class="site-header">
-      <div class="logo">LOGO</div>
+    <header class="site-header" role="banner">
+      <div class="header__inner">
+        <div class="logo" role="img" aria-label="감정일기 로고">
+          <h1>감정일기</h1>
+        </div>
 
-      <div class="actions">
-        <a class="btn btn--primary" href="calendar.html">CALENDAR</a>
-        <a class="btn btn--primary" href="login.html">Login</a>
+        <nav class="gnb" role="navigation" aria-label="주요 메뉴">
+          <a href="calendar.html" aria-label="캘린더 페이지로 이동">캘린더</a>
+          <a href="chat.html" aria-label="채팅 페이지로 이동">채팅</a>
+        </nav>
+
+        <div class="actions">
+          <a class="btn btn--primary" href="login.html" aria-label="로그인 페이지로 이동">로그인</a>
+        </div>
       </div>
     </header>
 
-    <!-- 히어로 -->
-    <section class="hero" id="home">
-      <div
-        class="hero__bg"
-        style="
-          --hero: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/2010_New_York_City_Central_Park_aerial.jpg/2560px-2010_New_York_City_Central_Park_aerial.jpg');
-        "
-      ></div>
+    <!-- 메인 히어로 섹션 -->
+    <main role="main">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div
+          class="hero__bg"
+          style="
+            --hero: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/2010_New_York_City_Central_Park_aerial.jpg/2560px-2010_New_York_City_Central_Park_aerial.jpg');
+          "
+          role="img"
+          aria-label="평화로운 공원 배경 이미지"
+        ></div>
 
-      <div class="hero__content container">
-        <h1 class="hero__title">How<br />Do you <span>Feel</span></h1>
-        <p class="hero__subtitle">당신의 기분은</p>
-      </div>
+        <div class="hero__content container">
+          <h2 id="hero-title" class="hero__title">
+            How<br />Do you <span>Feel</span>
+          </h2>
+          <p class="hero__subtitle">당신의 기분은</p>
+        </div>
 
       <!-- 아래로 스크롤 유도 + 둥근 노치 느낌 -->
 
@@ -85,27 +100,38 @@
       </div>
     </section>
 
-    <!-- 섹션: 버튼/콘텐츠 -->
-    <section class="section container" id="menu">
-      <div class="tabs tabs--inline">
+      </section>
+    </main>
+
+    <!-- 콘텐츠 섹션 -->
+    <section class="section container" id="menu" aria-labelledby="content-title">
+      <h2 id="content-title" class="sr-only">감정 일기 콘텐츠</h2>
+      
+      <div class="tabs tabs--inline" role="tablist" aria-label="콘텐츠 탭">
         <!-- 라디오(숨김) -->
-        <input type="radio" id="tab-today" name="tab" checked />
-        <input type="radio" id="tab-month" name="tab" />
+        <input type="radio" id="tab-today" name="tab" checked aria-describedby="today-tab-desc" />
+        <input type="radio" id="tab-month" name="tab" aria-describedby="month-tab-desc" />
 
         <!-- 가로 버튼 (노치 바로 아래에 위치) -->
         <div class="tab-controls">
-          <label class="tab-btn" for="tab-today">오늘</label>
-          <label class="tab-btn" for="tab-month">이달의 감정</label>
+          <label class="tab-btn" for="tab-today" role="tab" aria-controls="today-panel" aria-selected="true">
+            오늘
+            <span id="today-tab-desc" class="sr-only">오늘의 감정 기록을 확인합니다</span>
+          </label>
+          <label class="tab-btn" for="tab-month" role="tab" aria-controls="month-panel" aria-selected="false">
+            이달의 감정
+            <span id="month-tab-desc" class="sr-only">이번 달 감정 통계를 확인합니다</span>
+          </label>
         </div>
 
         <!-- 패널들 -->
         <div class="tab-panels">
           <!-- 오늘 패널 -->
-          <div class="panel today-panel">
+          <div id="today-panel" class="panel today-panel" role="tabpanel" aria-labelledby="tab-today">
             <article class="card">
               <header class="panel-head">
-                <div class="date">2025-08-29</div>
-                <div class="pill" style="--c: #ffa62b">😟 불안</div>
+                <time class="date" datetime="2025-08-29">2025-08-29</time>
+                <div class="pill" style="--c: #ffa62b" role="img" aria-label="불안 감정">😟 불안</div>
               </header>
               <h3 class="panel-title">오늘의 일기 요약</h3>
               <p class="summary">
@@ -114,12 +140,13 @@
               </p>
 
               <h4 class="panel-sub">투두리스트</h4>
-              <ul class="todos">
-                <li>
-                  <label
-                    ><input type="checkbox" /> 과제 요구사항 정리
-                    <span class="due">오늘</span></label
-                  >
+              <ul class="todos" role="list" aria-label="오늘의 할 일 목록">
+                <li role="listitem">
+                  <label>
+                    <input type="checkbox" aria-describedby="todo-1-desc" /> 
+                    과제 요구사항 정리
+                    <span class="due" id="todo-1-desc">오늘</span>
+                  </label>
                 </li>
                 <li>
                   <label
@@ -148,7 +175,7 @@
           </div>
 
           <!-- 이달 패널 -->
-          <div class="panel month-panel">
+          <div id="month-panel" class="panel month-panel" role="tabpanel" aria-labelledby="tab-month">
             <article class="card">
               <h3 class="panel-title">이달의 감정</h3>
 
@@ -156,6 +183,8 @@
               <div
                 class="emo-bar"
                 style="--h: 40; --c: 25; --a: 15; --s: 10; --x: 5; --n: 5"
+                role="img"
+                aria-label="이번 달 감정 분포: 행복 40%, 안정 25%, 분노 15%, 슬픔 10%, 불안 5%, 중립 5%"
               ></div>
 
               <ul class="legend">
